@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `TestTokenBalanceValidation/balance_with_zero_value` failed with `shopspring/decimal` v1.6.0, where `decimal.Zero` equals the struct zero value and testify's `NotEmpty` rejects it. The test now asserts the balance is not negative, which holds for a zero balance under both v1.4.0 and v1.6.0. Unblocks the decimal (#146) and goose (#158) Dependabot bumps (#159)
 - `docker-compose.yml`'s `app` healthcheck could never pass, and had been failing since it was added. The image ENTRYPOINT is `./rmm-tracker run`, and `run`'s `--http` flag defaults to `""`, so the HTTP server never started and nothing ever listened on :8080 — the check failed with connection refused on every interval (reproduced against the pre-change image: `curl -f` exited 7). The service now passes `--http :8080 --interval 5m` as `command:`. The interval has to move from `RMM_TRACKER_INTERVAL` to the flag because `cmd/run.go` deliberately ignores the config/env interval once `--http` is set, so flags are the only way to get the scheduler and the health server simultaneously (#131)
 - Weekly period yield box on the wallet detail page showed the same start/end date instead of the true week range
 - Weekly report table now shows one row per consecutive week pair instead of a single row aggregated over the entire requested window

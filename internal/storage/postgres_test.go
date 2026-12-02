@@ -66,7 +66,7 @@ func TestTokenBalanceValidation(t *testing.T) {
 				assert.NotEmpty(t, tt.tb.TokenAddress)
 				assert.NotEmpty(t, tt.tb.Symbol)
 				assert.NotNil(t, tt.tb.RawBalance)
-				assert.NotEmpty(t, tt.tb.Balance)
+				assert.False(t, tt.tb.Balance.IsNegative(), "balance must not be negative")
 			}
 		})
 	}
